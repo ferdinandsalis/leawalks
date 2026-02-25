@@ -1974,6 +1974,10 @@ th.u-isShown {
   }
 }
 
+.marker-active {
+  filter: drop-shadow(0 0 6px rgba(0, 168, 224, 0.6));
+}
+
 .Comments-placeholder {
   color: rgb(163, 163, 163);
   font-weight: 300;

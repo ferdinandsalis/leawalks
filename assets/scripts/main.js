@@ -40,6 +40,7 @@
   // Journal entry markers + route polyline
   $.getJSON('/journal/entries.geojson', function(data) {
     var line = [];
+    var activeMarker = null;
 
     var entriesLayer = L.geoJSON(data, {
       pointToLayer: function(feature, latlng) {
@@ -47,15 +48,18 @@
         var isActive = currentPath === entryPath;
 
         return L.circleMarker(latlng, {
-          radius: isActive ? 9 : 5,
+          radius: isActive ? 12 : 5,
           fillColor: isActive ? '#00a8e0' : '#fff',
-          color: '#00a8e0',
+          color: isActive ? '#fff' : '#00a8e0',
           weight: isActive ? 3 : 2,
-          fillOpacity: isActive ? 1 : 0.9
+          fillOpacity: 1,
+          className: isActive ? 'marker-active' : ''
         });
       },
       onEachFeature: function(feature, layer) {
         var props = feature.properties;
+        var entryPath = props.url.replace(/\/$/, '');
+        var isActive = currentPath === entryPath;
 
         layer.bindTooltip(props.title, {
           direction: 'top',
@@ -65,6 +69,10 @@
         layer.on('click', function() {
           window.location.href = props.url;
         });
+
+        if (isActive) {
+          activeMarker = layer;
+        }
 
         if (props.tag && parseInt(props.tag) > 0) {
           line.push({ latlng: layer.getLatLng(), tag: parseInt(props.tag) });
@@ -90,7 +98,12 @@
           weight: 5
         }).addTo(map);
 
-        map.fitBounds(polyline.getBounds(), { padding: [30, 30] });
+        if (activeMarker) {
+          map.setView(activeMarker.getLatLng(), 11);
+          activeMarker.bringToFront();
+        } else {
+          map.fitBounds(polyline.getBounds(), { padding: [30, 30] });
+        }
       } else {
         map.fitBounds(entriesLayer.getBounds(), { padding: [30, 30] });
       }
