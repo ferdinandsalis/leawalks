@@ -1,0 +1,18 @@
+
+
+{ "type":"FeatureCollection",
+  "features": [
+      { "type": "Feature",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [7.04985,45.13806]
+        },
+        "properties": {
+          "description": "Wir sind hier",
+          "marker-color": "#00a8e0",
+          "marker-size": "large",
+          "marker-symbol": "dog-park"
+        }
+      }
+  ]
+}
