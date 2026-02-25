@@ -44,7 +44,8 @@
 
     var entriesLayer = L.geoJSON(data, {
       pointToLayer: function(feature, latlng) {
-        var entryPath = feature.properties.url.replace(/\/$/, '');
+        var entryUrl = feature.properties.url;
+        var entryPath = entryUrl.replace(/^https?:\/\/[^\/]+/, '').replace(/\/$/, '');
         var isActive = currentPath === entryPath;
 
         return L.circleMarker(latlng, {
@@ -58,7 +59,7 @@
       },
       onEachFeature: function(feature, layer) {
         var props = feature.properties;
-        var entryPath = props.url.replace(/\/$/, '');
+        var entryPath = props.url.replace(/^https?:\/\/[^\/]+/, '').replace(/\/$/, '');
         var isActive = currentPath === entryPath;
 
         layer.bindTooltip(props.title, {
@@ -99,7 +100,7 @@
         }).addTo(map);
 
         if (activeMarker) {
-          map.setView(activeMarker.getLatLng(), 11);
+          map.setView(activeMarker.getLatLng(), 14);
           activeMarker.bringToFront();
         } else {
           map.fitBounds(polyline.getBounds(), { padding: [30, 30] });
