@@ -38,7 +38,7 @@
   });
 
   // Journal entry markers + route polyline
-  $.getJSON('/journal/entries.geojson?v=2', function(data) {
+  $.getJSON('/journal/entries.geojson', function(data) {
     var line = [];
     var activeMarker = null;
 
