@@ -38,7 +38,7 @@
   });
 
   // Journal entry markers + route polyline
-  $.getJSON('/journal/entries.geojson', function(data) {
+  $.getJSON('/journal/entries.geojson?v=2', function(data) {
     var line = [];
     var activeMarker = null;
 
@@ -68,7 +68,7 @@
         });
 
         layer.on('click', function() {
-          window.location.href = props.url;
+          window.location.href = entryPath;
         });
 
         if (isActive) {
