@@ -7,6 +7,8 @@
     maxZoom: 18
   }).addTo(map);
 
+  var currentPath = window.location.pathname.replace(/\/$/, '');
+
   $('.Entry-locate').on('click', function(event){
     var $target = $(event.delegateTarget).closest('.Entry');
     map.panTo([$target.data('lat'), $target.data('long')]);
@@ -41,27 +43,27 @@
 
     var entriesLayer = L.geoJSON(data, {
       pointToLayer: function(feature, latlng) {
+        var entryPath = feature.properties.url.replace(/\/$/, '');
+        var isActive = currentPath === entryPath;
+
         return L.circleMarker(latlng, {
-          radius: 5,
-          fillColor: '#fff',
+          radius: isActive ? 9 : 5,
+          fillColor: isActive ? '#00a8e0' : '#fff',
           color: '#00a8e0',
-          weight: 2,
-          fillOpacity: 0.9
+          weight: isActive ? 3 : 2,
+          fillOpacity: isActive ? 1 : 0.9
         });
       },
       onEachFeature: function(feature, layer) {
         var props = feature.properties;
-        var popupContent = '<a class="popup" href="' + props.url + '">' +
-          '<h2>' + props.title + '</h2></a>' +
-          '<p>Tag: ' + props.tag + '</p>';
 
-        layer.bindPopup(popupContent, {
-          closeButton: false,
-          minWidth: 320
+        layer.bindTooltip(props.title, {
+          direction: 'top',
+          offset: [0, -8]
         });
 
         layer.on('click', function() {
-          map.panTo(layer.getLatLng());
+          window.location.href = props.url;
         });
 
         if (props.tag && parseInt(props.tag) > 0) {
